@@ -28,7 +28,7 @@ class LoginService extends DefaultService implements ServiceInterface
         $token = $user->createToken('AccessTokenName')->accessToken;
 
         $data = [
-            'user_uuid' => [
+            'user' => [
                 'uuid' => $user->uuid
             ],
             'token' => $token
@@ -43,7 +43,6 @@ class LoginService extends DefaultService implements ServiceInterface
         return [
             'email' => ['required', 'email'],
             'password' => ['required', 'string'],
-            'is_admin_site' => ['nullable', 'boolean'],
         ];
     }
 }

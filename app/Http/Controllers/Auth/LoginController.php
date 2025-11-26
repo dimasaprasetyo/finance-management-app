@@ -9,25 +9,8 @@ use Illuminate\Support\Facades\Auth;
 
 class LoginController extends Controller
 {
-    public function doLogin(LoginRequest $request)
+    public function index()
     {
-        $result = app('LoginService')->execute($request->all());
-
-        if ($result['error'] === null && $result['response_code'] === 200) {
-
-            Auth::attempt($request->only('email', 'password'));
-            $request->session()->regenerate();
-
-            return redirect()->route('dashboard-analytics');
-        } else {
-
-            $errorMessage = $result['message'];
-            return $errorMessage;
-
-            return redirect()
-                ->back()
-                ->withInput($request->only('email'))
-                ->with('error', $errorMessage);
-        }
+        return view('auth.login');
     }
 }

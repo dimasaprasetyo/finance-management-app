@@ -4,6 +4,12 @@
       "menuHeader": "Overview"
     },
     {
+      "name": "Home",
+      "icon": "menu-icon tf-icons ri-shield-user-line",
+      "slug": "cards-basic",
+      "url": "/home"
+    },
+    {
       "url": "/",
       "name": "Analytics",
       "icon": "menu-icon tf-icons ri-home-smile-line",
@@ -62,6 +68,21 @@
     },
     {
       "menuHeader": "User Management"
+    },
+    {
+      "name": "Role",
+      "icon": "menu-icon tf-icons ri-shield-user-line",
+      "slug": "cards-basic",
+      "url": "user-management/role"
+    },
+    {
+      "name": "User",
+      "icon": "menu-icon tf-icons ri-user-line",
+      "slug": "cards-basic",
+      "url": "user-management/user"
+    },
+    {
+      "menuHeader": "Finance Management"
     },
     {
       "name": "Role",

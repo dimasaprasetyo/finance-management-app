@@ -51,7 +51,8 @@ export default defineConfig({
         ...LibsCssFiles,
         ...FontsScssFiles
       ],
-      refresh: ['resources/routes/**', 'routes/**', 'resources/views/**', 'resources/menu/**']
+      refresh: true
+      // refresh: ['resources/routes/**', 'routes/**', 'resources/views/**', 'resources/menu/**']
     }),
     html()
   ]

@@ -84,4 +84,9 @@ class User extends Authenticatable
   {
     return $this->belongsToMany(FinanceCategory::class, 'user_finance_categories', 'user_id', 'finance_categories_id');
   }
+
+  // protected static function newFactory()
+  // {
+  //   return UserFactory::new();
+  // }
 }

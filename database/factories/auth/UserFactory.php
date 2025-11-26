@@ -1,6 +1,6 @@
 <?php
 
-namespace Database\Factories;
+namespace Database\Factories\Auth;
 
 use App\Models\Auth\User;
 use Illuminate\Database\Eloquent\Factories\Factory;

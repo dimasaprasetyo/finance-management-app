@@ -1,10 +1,12 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\Finance;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Auth\User;
+use App\Models\BaseModel;
+use App\Models\Transaction;
 
-class FinanceCategory extends Model
+class Category extends BaseModel
 {
     protected $table = 'finance_categories';
 

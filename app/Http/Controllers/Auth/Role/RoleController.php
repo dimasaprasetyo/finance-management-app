@@ -17,7 +17,10 @@ class RoleController extends Controller
         ];
 
         $request->merge([
-            'with_pagination' => false // Pastikan ini false untuk client-side
+            'per_page' => $request->length,
+            'page' => $request->input('page_number', 1),
+            'with_pagination' => true,
+            'search_param' => $request->search['value'] ?? null,
         ]);
 
         $results = app('GetRoleService')->execute($request->all());
@@ -27,7 +30,30 @@ class RoleController extends Controller
 
         return view('auth.role.index', [
             'breadcrumbs' => generateBreadcrumbs($breadcrumbs),
-            'data' => $data
+            'message' => $results['message'],
+            'data' => $data,
+            'pagination' => $results['pagination'] ?? null,
         ]);
+    }
+
+    public function store(Request $request)
+    {
+        app('StoreRoleService')->execute($request->all());
+
+        return redirect()->route('role.index');
+    }
+
+    public function edit(Request $request)
+    {
+        app('UpdateRoleService')->execute($request->all());
+
+        return redirect()->route('role.index');
+    }
+
+    public function delete(Request $request)
+    {
+        app('DeleteRoleService')->execute($request->all());
+
+        return redirect()->route('role.index');
     }
 }

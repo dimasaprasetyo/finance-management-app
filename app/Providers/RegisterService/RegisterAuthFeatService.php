@@ -8,8 +8,10 @@ class RegisterAuthFeatService extends AppServiceProvider
 {
     public function register(): void
     {
-        // Login
+        // Login, User Session Information, Logout
         $this->registerService('LoginService', \App\Services\Auth\LoginService::class);
+        $this->registerService('GetUserSessionInformationService', \App\Services\Auth\GetUserSessionInformationService::class);
+        $this->registerService('LogoutService', \App\Services\Auth\LogoutService::class);
 
         // User
         $this->registerService('StoreUserService', \App\Services\Auth\User\StoreUserService::class);
